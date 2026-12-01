@@ -34,6 +34,7 @@
   "menu.option.cleanup_restore": "Gesicherte Dateien wiederherstellen",
   "menu.option.cleanup_delete": "Alle Backups löschen (unwiderruflich)",
   "menu.option.all": "Alle nicht-destruktiven Aktionen ausführen",
+  "menu.option.dev": "Dev-Paket anwenden (Konsole, Devmode, Skip-All, Rollback, Quicksave)",
   "menu.option.quit": "Beenden",
 
   "menu.description.detect": "Ein Ren'Py-Spiel erkennen und Diagnoseinformationen ausgeben.",
@@ -51,6 +52,7 @@
   "menu.description.cleanup_restore": "Jede gesicherte Datei an ihrem ursprünglichen Ort wiederherstellen.",
   "menu.description.cleanup_delete": "Alle Backups endgültig löschen (unwiderruflich).",
   "menu.description.all": "Alle relevanten nicht-destruktiven Aktionen nacheinander ausführen.",
+  "menu.description.dev": "Das In-Game-Entwicklerpaket anwenden: Konsole, Devmode, Skip-All, Rollback, Quicksave.",
 
   "cli.output_written": "Ausgabe geschrieben nach {path}",
   "cli.dry_run_notice": "Testlauf: Es wurden keine Dateien verändert.",

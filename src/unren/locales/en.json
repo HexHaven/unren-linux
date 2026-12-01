@@ -34,6 +34,7 @@
   "menu.option.cleanup_restore": "Restore backed-up files",
   "menu.option.cleanup_delete": "Delete all backups (irreversible)",
   "menu.option.all": "Run all non-destructive actions",
+  "menu.option.dev": "Apply dev bundle (console, devmode, skip-all, rollback, quicksave)",
   "menu.option.quit": "Quit",
 
   "menu.description.detect": "Detect a Ren'Py game and print diagnostics.",
@@ -51,6 +52,7 @@
   "menu.description.cleanup_restore": "Restore every backed-up file to its original location.",
   "menu.description.cleanup_delete": "Permanently delete all backups (irreversible).",
   "menu.description.all": "Run every relevant non-destructive action sequentially.",
+  "menu.description.dev": "Apply the in-game dev tooling bundle: console, devmode, skip-all, rollback, quicksave.",
 
   "cli.output_written": "Output written to {path}",
   "cli.dry_run_notice": "Dry run: no files were changed.",

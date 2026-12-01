@@ -167,6 +167,7 @@ ACTIONS: tuple[MenuAction, ...] = (
     MenuAction("cleanup_restore", _build_cleanup_restore),
     MenuAction("cleanup_delete", _build_cleanup_delete),
     MenuAction("all", _build_all),
+    MenuAction("dev", _simple("dev")),
 )
 
 

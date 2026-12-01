@@ -33,7 +33,15 @@ from typing import Any
 
 from unren import __version__
 from unren.actions import cleanup as cleanup_action
-from unren.actions import decompile_rpyc, enable_console, enable_devmode, extract_rpa, game_patches, run_all
+from unren.actions import (
+    decompile_rpyc,
+    dev_bundle,
+    enable_console,
+    enable_devmode,
+    extract_rpa,
+    game_patches,
+    run_all,
+)
 from unren.core.config import UnrenConfig, find_config
 from unren.core.errors import UnrenError
 from unren.core.result import Result
@@ -193,6 +201,13 @@ def build_parser() -> argparse.ArgumentParser:
         "all", help="Run every relevant non-destructive action sequentially.", parents=[sub_global_opts]
     )
     all_p.add_argument("path", nargs="?", default=".", help="Path to the game directory.")
+
+    dev_p = subparsers.add_parser(
+        "dev",
+        help="Apply the in-game dev bundle: console, devmode, skipall, rollback, quicksave.",
+        parents=[sub_global_opts],
+    )
+    dev_p.add_argument("path", nargs="?", default=".", help="Path to the game directory.")
     all_p.add_argument(
         "--force",
         action="store_true",
@@ -738,6 +753,28 @@ def cmd_all(args: argparse.Namespace) -> int:
     return 1 if report.total_failed > 0 else 0
 
 
+def cmd_dev(args: argparse.Namespace) -> int:
+    try:
+        ctx = game_detect.require_game(args.path)
+    except UnrenError as exc:
+        result: Result = Result.failure(exc)
+        if args.json:
+            _emit(args, text="", json_data=result.to_dict())
+        else:
+            _print_translated_error(exc, no_color=args.no_color)
+        return 1
+
+    report = dev_bundle.run_dev(ctx=ctx, dry_run=args.dry_run)
+
+    result = Result.success(report)
+    if args.json:
+        _emit(args, text="", json_data=result.to_dict())
+    elif not args.quiet:
+        ui_output.print_report(_format_all_text(report), no_color=args.no_color)
+
+    return 1 if report.total_failed > 0 else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -774,6 +811,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_cleanup(args)
         if args.command == "all":
             return cmd_all(args)
+        if args.command == "dev":
+            return cmd_dev(args)
     except OSError as exc:
         # Milestone 7 (Release Candidate) fix: filesystem-level failures that
         # aren't already wrapped as a UnrenError (e.g. PermissionError from a
