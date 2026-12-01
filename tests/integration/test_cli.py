@@ -30,6 +30,11 @@ def _run_unren(
     # regression guard).
     cmd = [*resolve_unren_cmd(), *args]
     run_env = dict(os.environ)
+    # Inherited NO_COLOR (user shell, makepkg) overrides FORCE_COLOR, and
+    # TERM=dumb makes Rich drop colour even when forced; either breaks the
+    # colour tests. Tests opt in explicitly via `env=`.
+    run_env.pop("NO_COLOR", None)
+    run_env["TERM"] = "xterm-256color"
     # PYTHONPATH is commonly set relative to the invocation cwd (e.g. the
     # documented `PYTHONPATH=src python -m pytest ...`); resolve it to an
     # absolute path before handing it to a child process launched with a
